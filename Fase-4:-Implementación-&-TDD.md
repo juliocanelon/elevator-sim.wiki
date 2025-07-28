@@ -53,5 +53,35 @@ __tests__/
 
 
 # Esqueleto de adaptadores en interfaces/ e infrastructure/.
+
+En este apartado creamos los **stubs** o esqueletos de los adaptadores que implementan los puertos definidos en `application/ports/`. Estos adaptadores servirán de puente entre la lógica de dominio/aplicación y la infraestructura real (HTTP, memoria, consola, etc.).  
+
+## Objetivos
+- Proveer clases que cumplan la interfaz de cada puerto pero sin lógica de negocio concreta.  
+- Garantizar que la capa de Application pueda inyectar dependencias sin depender de detalles tecnológicos.  
+
+## Estructura de carpetas
+```text
+infrastructure/
+├── ElevatorRepositoryHttp.js
+├── CallRequestRepositoryMemory.js
+├── DestinationRequestRepositoryMemory.js
+├── TimeProviderSystem.js
+└── EventPublisherConsole.js
+```
+
+## Descripción de cada adaptador
+ **ElevatorRepositoryHttp.js**  
+  Implementa `ElevatorRepository` usando llamadas HTTP (por ejemplo, `fetch('/api/elevators')`).  
+- **CallRequestRepositoryMemory.js**  
+  Implementa `CallRequestRepository` con una cola en memoria (array) para peticiones externas.  
+- **DestinationRequestRepositoryMemory.js**  
+  Implementa `DestinationRequestRepository` con una cola en memoria para peticiones internas.  
+- **TimeProviderSystem.js**  
+  Implementa `TimeProvider` delegando en `Date.now()` para simular el paso del tiempo.  
+- **EventPublisherConsole.js**  
+  Implementa `EventPublisher` imprimiendo cada evento en la consola (`console.log(event)`).  
+
+
 # Pipeline de CI configurado 
 y ejecutándose exitosamente con todas las pruebas
