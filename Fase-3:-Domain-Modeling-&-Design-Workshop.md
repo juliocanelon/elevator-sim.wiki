@@ -6,7 +6,7 @@
 
 El diagrama muestra, de forma muy simplificada, tres tipos de elementos y cómo se relacionan:
 
-1. Value Objects (objetos de valor, inmutables)
+## 1. Value Objects (objetos de valor, inmutables)
 
 * FloorNumber: almacena un número de piso (int).
 
@@ -14,7 +14,7 @@ El diagrama muestra, de forma muy simplificada, tres tipos de elementos y cómo 
 
 * ElevatorState: representa el estado del ascensor (Idle, MovingUp, MovingDown, Loading).
 
-2. Entities (objetos con identidad propia)
+## 2. Entities (objetos con identidad propia)
 
 * Elevator: cada ascensor tiene un id, un currentFloor (FloorNumber), una lista de targetFloors y un state (ElevatorState). Métodos: move(): avanza el ascensor un paso;  addDestination(...): añade un piso destino a la cola interna.
 
@@ -22,7 +22,7 @@ El diagrama muestra, de forma muy simplificada, tres tipos de elementos y cómo 
 
 * DestinationRequest: petición interna (desde dentro del ascensor) con un floor.
 
-3. Domain Service (lógica que no pertenece a una sola entidad)
+## 3. Domain Service (lógica que no pertenece a una sola entidad)
 
 *  ElevatorDispatcher: coordina todo.
 
@@ -30,7 +30,7 @@ El diagrama muestra, de forma muy simplificada, tres tipos de elementos y cómo 
 
 > handleTick(): cada “tick” de tiempo hace avanzar la simulación y procesa nuevas solicitudes.
 
-## Relaciones clave
+### Relaciones clave
 * Las peticiones (CallRequest y DestinationRequest) usan los Value Objects (FloorNumber, Direction) para describirse.
 * El ElevatorDispatcher “gestiona” (→) a los Elevator y “procesa” (→) las solicitudes, es decir, decide qué ascensor atiende cada petición y cuándo moverlo.
 * El Elevator usa floor y state para saber dónde está y qué hacer.
