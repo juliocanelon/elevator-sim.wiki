@@ -84,6 +84,7 @@ module.exports = ElevatorRepository;
 ```
 
 ## 2. Puertos de Persistencia de Solicitudes
+### 2.1 CallRequestRepository
 **Archivo**: `application/ports/CallRequestRepository.js`
 
 ```javascript
@@ -103,3 +104,56 @@ class CallRequestRepository {
 
 module.exports = CallRequestRepository;
 ```
+
+### 2.2 DestinationRequestRepository
+**Archivo**: `application/ports/DestinationRequestRepository.js`
+```javascript
+// application/ports/DestinationRequestRepository.js
+
+class DestinationRequestRepository {
+  /** Encola una nueva petición de destino interna */
+  async enqueue(request) {
+    throw new Error('Method not implemented.');
+  }
+
+  /** Devuelve y vacía todos los destinos pendientes */
+  async dequeueAll() {
+    throw new Error('Method not implemented.');
+  }
+}
+
+module.exports = DestinationRequestRepository;
+```
+
+## 3. Puerto de Simulación de Tiempo
+**Archivo**: `application/ports/TimeProvider.js`
+```javascript
+// application/ports/TimeProvider.js
+
+class TimeProvider {
+  /** Devuelve el timestamp actual en milisegundos */
+  now() {
+    throw new Error('Method not implemented.');
+  }
+}
+
+module.exports = TimeProvider;
+```
+## 4. Puerto de Publicación de Eventos
+**Archivo**: `application/ports/EventPublisher.js`
+```javascript
+// application/ports/EventPublisher.js
+
+class EventPublisher {
+  /**
+   * Publica un evento de dominio.
+   * @param {Object} event — { type: string, payload: any }
+   */
+  async publish(event) {
+    throw new Error('Method not implemented.');
+  }
+}
+
+module.exports = EventPublisher;
+```
+
