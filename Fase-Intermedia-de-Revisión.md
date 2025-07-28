@@ -35,7 +35,7 @@ Basado en el planteamiento original (edificio de 5 pisos, 2 ascensores, botones 
 
 Devuélveme la respuesta en texto estructurado que pueda usarse para actualizar nuestro backlog y plan de sprints.```
 ```
-
+---
 ## Respuesta de CODEX
 ### Backend – módulos y métodos pendientes
 #### Repositorios en infraestructura
