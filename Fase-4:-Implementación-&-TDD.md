@@ -46,7 +46,7 @@ __tests__/
     ├── HandleExternalCall.test.js
     ├── HandleDestinationRequest.test.js
     └── HandleTick.test.js
-
+```
 
 # Esqueleto de adaptadores en interfaces/ e infrastructure/.
 # Pipeline de CI configurado 
