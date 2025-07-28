@@ -1,12 +1,8 @@
-# Glosario de dominio
-Referencia: https://miro.com/app/board/uXjVJacGc6I=/
-
+# Glosario del Dominio - Sistema de Ascensores
+Enlace a miro: https://miro.com/app/board/uXjVJacGc6I=/
 <img width="975" height="445" alt="image" src="https://github.com/user-attachments/assets/83d15dd3-4ea2-41f3-8ab7-743aecaf5006" />
 
-# Glosario del Dominio - Sistema de Ascensores
-
 ## Términos Fundamentales
-
 ### **Edificio**
 Conjunto de pisos interconectados en los que operan los ascensores. En nuestro caso, un edificio de 5 pisos numerados del 1 (planta baja) al 5 (último piso).
 
@@ -55,4 +51,17 @@ Representación gráfica y lógica del sistema en tiempo real, que permite visua
 ## Diagrama de Bounded Contexts
 <img width="406" height="760" alt="image" src="https://github.com/user-attachments/assets/5e6fc48e-8a63-4689-9c6f-f3cf9e48879c" />
 
+### Leyenda de las interacciones:
+
+UI → API: Cuando el usuario pulsa un botón de llamada o destino, la interfaz invoca la función serverless correspondiente.
+
+API → Control: La API traduce esa petición en una “Solicitud” y la envía al motor de control de ascensores.
+
+Control → API: El dominio procesa las colas y cambios de estado, retornando información sobre posición y estado de cada ascensor.
+
+API → UI: La interfaz recibe actualizaciones de estado y redibuja la simulación.
+
+Control → Sim: El núcleo de control genera “ticks” de simulación (por ejemplo, cada 500 ms) para avanzar el movimiento.
+
+Sim → Control: La capa de simulación notifica al dominio que ha pasado un intervalo de tiempo, desencadenando cálculo de nueva posición y despacho de solicitudes.
 
