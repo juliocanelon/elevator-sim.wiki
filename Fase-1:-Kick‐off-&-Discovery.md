@@ -68,20 +68,8 @@ Sim → Control: La capa de simulación notifica al dominio que ha pasado un int
 ---
 # Estructura inicial del proyecto
 
-.
-├── domain/
-├── application/
-├── infrastructure/
-├── api/
-│ ├── call.js
-│ └── tick.js
-├── public/
-│ └── index.html
-└── src/
-├── index.js
-├── App.js
-└── components/
-└── ElevatorSimulation.js
+<img width="297" height="272" alt="image" src="https://github.com/user-attachments/assets/37cb2f9e-a65f-43f5-861e-bc72bb44ddcc" />
+
 
 ## Visión inicial de la arquitectura:
 - domain/: Núcleo puro del negocio (entidades, objetos de valor y servicios de dominio).
