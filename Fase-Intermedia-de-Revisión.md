@@ -53,19 +53,29 @@ Devuélveme la respuesta en texto estructurado que pueda usarse para actualizar 
 #### Pruebas unitarias incompletas
 * Hay tests para las entidades básicas y los interactores actuales, pero faltan casos para la lógica real del dispatcher, los adaptadores una vez implementados y los endpoints de la API.
 
+#### Tareas sugeridas
+* Implementar repositorios y servicios de infraestructura
+* Completar ElevatorDispatcher y modelo de edificio
+* Desarrollar interactors de aplicación
+* Implementar endpoints serverless
+* Añadir pruebas de backend
+
 ### Frontend – tareas pendientes
 #### Hooks y contexto inexistentes
 * No se encuentra `ElevatorContext` ni un hook `useElevator`. El componente `ElevatorSimulation` es un simple placeholder sin conexión a la API.
-### Componentes de UI faltantes
+#### Componentes de UI faltantes
 * Falta crear botones de llamada por piso, panel interno de destinos y animaciones o estilos para representar el movimiento de las cabinas.
-### Pruebas de React
+#### Pruebas de React
 * No hay tests con React Testing Library para validar que la UI renderice correctamente según el estado de los ascensores.
 
-### Integración de llamadas y ticks
+#### Integración de llamadas y ticks
 * Se requiere lógica para consumir los endpoints `/api/cal`l y `/api/tick`, actualizar el estado en el contexto y refrescar la simulación.
 
-
-
+#### Tareas sugeridas
+* Crear ElevatorContext y hooks
+* Desarrollar componentes de UI
+* Conectar frontend con la API
+* Añadir pruebas de React
 
 
 
