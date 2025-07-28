@@ -65,3 +65,34 @@ Control → Sim: El núcleo de control genera “ticks” de simulación (por ej
 
 Sim → Control: La capa de simulación notifica al dominio que ha pasado un intervalo de tiempo, desencadenando cálculo de nueva posición y despacho de solicitudes.
 
+---
+# Estructura inicial del proyecto
+
+.
+├── domain/
+├── application/
+├── infrastructure/
+├── api/
+│ ├── call.js
+│ └── tick.js
+├── public/
+│ └── index.html
+└── src/
+├── index.js
+├── App.js
+└── components/
+└── ElevatorSimulation.js
+
+## Visión inicial de la arquitectura:
+- domain/: Núcleo puro del negocio (entidades, objetos de valor y servicios de dominio).
+- application/: Casos de uso que orquestan la lógica del dominio (puertos e interactores).
+- infrastructure/: Adaptadores e implementaciones externas (persistencia, logging, etc.).
+- api/: Funciones serverless en Vercel para exponer endpoints REST (call.js, tick.js).
+- src/: App React que consume las APIs y renderiza la simulación (App.js, ElevatorSimulation.js).
+- public/: HTML estático con el contenedor donde monta React.
+
+---
+# README
+Referencia a archivo readme: https://github.com/juliocanelon/elevator-sim/blob/main/README.md
+
+
