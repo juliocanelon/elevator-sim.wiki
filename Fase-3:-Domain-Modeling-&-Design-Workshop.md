@@ -53,6 +53,7 @@ Así, si se quiere cambiar el piso actual o el estado, o agregar un nuevo destin
 # Documento de puertos
 Este documento define los **puertos** (contratos) en JavaScript que la capa de **Application** usa para interactuar con la **Infraestructura**. Cada puerto se implementará en archivos `.js` bajo `application/ports/` y luego se adaptará en `infrastructure/`.
 
+[Ver código fuente de este commit](https://github.com/juliocanelon/elevator-sim/tree/366ece59734edab3ceec04b37f398c2688c79dda/application/ports) donde se  crean los puertos
 ---
 ## 1. Puertos de Persistencia de Entidades
 
