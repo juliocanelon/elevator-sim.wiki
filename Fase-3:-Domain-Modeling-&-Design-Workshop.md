@@ -36,6 +36,21 @@ El diagrama muestra, de forma muy simplificada, tres tipos de elementos y cómo 
 * El Elevator usa floor y state para saber dónde está y qué hacer.
 
 # Diagrama de Agregado 
+[Ver código fuente](https://github.com/juliocanelon/elevator-sim/blob/main/diagrams/diagrama_agregado_elevador.puml)
+
+<img width="847" height="650" alt="image" src="https://github.com/user-attachments/assets/e6e3975f-0183-4fe2-88f7-7664b5e22a79" />
+
+Imagina el Elevator Aggregate como una “caja” que contiene todo lo que un ascensor necesita para funcionar, y que sólo deja que ese ascensor se “toque” a sí mismo:
+* La raíz del agregado es el Elevator: es el único punto de entrada para cambiar algo (por ejemplo, moverse o añadir un destino).
+* Dentro de esa caja, el ascensor guarda dos tipos de “cosas pequeñas” (Value Objects):
+1. FloorNumber: representa en qué piso está y qué pisos debe visitar.
+2. ElevatorState: indica si está detenido, subiendo, bajando o con las puertas abiertas.
+* La composición (líneas con rombos sólidos) significa que esos objetos “pertenecen” al ascensor: no existen por separado, siempre van dentro de él.
+
+Así, si se quiere cambiar el piso actual o el estado, o agregar un nuevo destino, siempre se hace a través del Elevator. De esa forma, el agregado se asegura de mantener sus datos internos siempre coherentes (por ejemplo, no puede moverse a un piso fuera de rango o cambiar de estado sin actualizar su posición).
+
+
+
 
 
 # Documento de puertos
