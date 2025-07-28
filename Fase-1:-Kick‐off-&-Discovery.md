@@ -53,23 +53,6 @@ Representación gráfica y lógica del sistema en tiempo real, que permite visua
 # Context Map - Sistema de Ascensores
 
 ## Diagrama de Bounded Contexts
-
-```mermaid
-graph TD
-    UI[Interfaz de Usuario]  
-    API[Serverless API - Vercel]  
-    Control[Control de Ascensores]  
-    Sim[Infraestructura de Simulación]
-    
-    UI --> API
-    API --> Control
-    Control --> Sim
-    Sim --> Control
-    Control --> API
-    API --> UI
-
-
-
 <img width="406" height="760" alt="image" src="https://github.com/user-attachments/assets/5e6fc48e-8a63-4689-9c6f-f3cf9e48879c" />
 
 
