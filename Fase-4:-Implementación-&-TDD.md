@@ -17,6 +17,7 @@ Cada clase valida sus datos de entrada y expone solo los métodos necesarios par
 
 
 # Suite de tests de Application Layer
+
 (unitarios de casos de uso)
 La suite de tests de la capa de aplicación tiene como objetivo validar que los **casos de uso** o **interactors** definen y coordinan correctamente el flujo de negocio sin apoyarse en detalles de infraestructura. Al probar solo la lógica de aplicación, garantizamos que:
 
@@ -47,6 +48,9 @@ __tests__/
     ├── HandleDestinationRequest.test.js
     └── HandleTick.test.js
 ```
+[Ver PR de implementacion de test para la Capa de aplicación](https://github.com/juliocanelon/elevator-sim/pull/18)
+<img width="608" height="364" alt="image" src="https://github.com/user-attachments/assets/cf38f466-7312-4ec7-b949-b49ff5a46dff" />
+
 
 # Esqueleto de adaptadores en interfaces/ e infrastructure/.
 # Pipeline de CI configurado 
