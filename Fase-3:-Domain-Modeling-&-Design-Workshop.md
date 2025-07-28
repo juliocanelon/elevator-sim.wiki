@@ -84,6 +84,8 @@ module.exports = ElevatorRepository;
 ```
 
 ## 2. Puertos de Persistencia de Solicitudes
+Estos puertos gestionan las colas de peticiones de llamada y destino.
+
 ### 2.1 CallRequestRepository
 **Archivo**: `application/ports/CallRequestRepository.js`
 
@@ -126,6 +128,9 @@ module.exports = DestinationRequestRepository;
 ```
 
 ## 3. Puerto de Simulación de Tiempo
+Este puerto abstrae la fuente de tiempo para avanzar la simulación.
+
+
 **Archivo**: `application/ports/TimeProvider.js`
 ```javascript
 // application/ports/TimeProvider.js
@@ -140,6 +145,8 @@ class TimeProvider {
 module.exports = TimeProvider;
 ```
 ## 4. Puerto de Publicación de Eventos
+Este puerto permite emitir eventos del dominio (por ejemplo, cambios de estado).
+
 **Archivo**: `application/ports/EventPublisher.js`
 ```javascript
 // application/ports/EventPublisher.js
