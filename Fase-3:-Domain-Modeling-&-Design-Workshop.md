@@ -50,7 +50,56 @@ Imagina el Elevator Aggregate como una “caja” que contiene todo lo que un as
 Así, si se quiere cambiar el piso actual o el estado, o agregar un nuevo destino, siempre se hace a través del Elevator. De esa forma, el agregado se asegura de mantener sus datos internos siempre coherentes (por ejemplo, no puede moverse a un piso fuera de rango o cambiar de estado sin actualizar su posición).
 
 
-
-
-
 # Documento de puertos
+Este documento define los **puertos** (contratos) en JavaScript que la capa de **Application** usa para interactuar con la **Infraestructura**. Cada puerto se implementará en archivos `.js` bajo `application/ports/` y luego se adaptará en `infrastructure/`.
+
+---
+## 1. Puertos de Persistencia de Entidades
+
+Estos puertos permiten leer y guardar el estado de los ascensores.
+
+**Archivo**: `application/ports/ElevatorRepository.js`
+
+```javascript
+// application/ports/ElevatorRepository.js
+
+class ElevatorRepository {
+  /** Devuelve todos los ascensores registrados */
+  async findAll() {
+    throw new Error('Method not implemented.');
+  }
+
+  /** Busca un ascensor por su identificador */
+  async findById(id) {
+    throw new Error('Method not implemented.');
+  }
+
+  /** Persiste los cambios de un ascensor */
+  async save(elevator) {
+    throw new Error('Method not implemented.');
+  }
+}
+
+module.exports = ElevatorRepository;
+```
+
+## 2. Puertos de Persistencia de Solicitudes
+**Archivo**: `application/ports/CallRequestRepository.js`
+
+```javascript
+// application/ports/CallRequestRepository.js
+
+class CallRequestRepository {
+  /** Encola una nueva petición de llamada externa */
+  async enqueue(request) {
+    throw new Error('Method not implemented.');
+  }
+
+  /** Devuelve y vacía todas las llamadas pendientes */
+  async dequeueAll() {
+    throw new Error('Method not implemented.');
+  }
+}
+
+module.exports = CallRequestRepository;
+```
