@@ -50,12 +50,31 @@ Estructura que mantiene ordenadas las solicitudes pendientes, separadas en inter
 Representación gráfica y lógica del sistema en tiempo real, que permite visualizar el movimiento de los ascensores y el procesamiento de solicitudes.
 
 ---
+# Context Map - Sistema de Ascensores
 
-## Notas
-Revisa estos términos y sugiere ajustes antes de proceder al **Context Map**.
+## Diagrama de Bounded Contexts
 
+```mermaid
+graph LR
+   UI[Interfaz de Usuario]  
+   API[Serverless API - Vercel]  
+   Control[Control de Ascensores]  
+   Sim[Infraestructura de Simulación]
+   
+   UI -->|1. Llamadas a endpoints| API
+   API -->|2. Encolado de solicitudes externas| Control
+   Control -->|3. Estados y eventos de movimiento| API
+   API -->|4. Actualización gráfica| UI
+   Control -->|5. Invocación de tick de simulación| Sim
+   Sim -->|6. Evento de temporización| Control
+   
+   subgraph "Bounded Contexts"
+       UI
+       API
+       Control
+       Sim
+   end
 
-# Diagrama de Context Map 
 
 # Esqueleto del proyecto en el repositorio
 
