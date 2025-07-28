@@ -18,6 +18,35 @@ Cada clase valida sus datos de entrada y expone solo los métodos necesarios par
 
 # Suite de tests de Application Layer
 (unitarios de casos de uso)
+La suite de tests de la capa de aplicación tiene como objetivo validar que los **casos de uso** o **interactors** definen y coordinan correctamente el flujo de negocio sin apoyarse en detalles de infraestructura. Al probar solo la lógica de aplicación, garantizamos que:
+
+- Los **puertos** (interfaces) se utilicen de forma adecuada, es decir, que cada interactor invoque los métodos correctos en repositorios y proveedores de tiempo.  
+- La **secuencia de operaciones** (encolar, despachar, mover y persistir) se ejecute en el orden esperado y con los datos correctos.  
+- La capa de aplicación permanezca **aislada** y **determinista**, facilitando la detección temprana de errores de negocio antes de integrar bases de datos, APIs o interfaces de usuario.
+
+#### ¿Por qué es importante esta suite de tests?
+
+1. **Desacoplamiento**  
+   Al mockear los puertos, los tests confirman que los interactors cumplen su cometido sin depender de implementaciones reales, manteniendo el dominio puro y la aplicación preparada para cambios tecnológicos.
+
+2. **Regresión controlada**  
+   Cada vez que modifiques o refactorices un caso de uso, los tests te alertan si rompes alguna regla de negocio o cambias involuntariamente la secuencia de llamadas.
+
+3. **Documentación viva**  
+   Los propios tests sirven como especificaciones ejecutables: describen de forma clara y precisa qué se espera de cada interactor en distintos escenarios.
+
+4. **Integración con CI/CD**  
+   Al incluir estos tests en tu pipeline de GitHub Actions, aseguras que cada push o pull request valide la lógica de aplicación antes de desplegar, manteniendo la calidad y la coherencia arquitectural.
+
+#### Estructura de los tests
+
+```text
+__tests__/
+└── application/
+    ├── HandleExternalCall.test.js
+    ├── HandleDestinationRequest.test.js
+    └── HandleTick.test.js
+
 
 # Esqueleto de adaptadores en interfaces/ e infrastructure/.
 # Pipeline de CI configurado 
