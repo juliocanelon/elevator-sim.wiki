@@ -27,22 +27,6 @@ Una prueba de concepto académica que implementa una metodología ágil OO-Clean
 - **ChatGPT/Claude** para revisión de diseño.
 - **Postman Collections** para pruebas de API.
 
-## Estructura del proyecto
-.
-├── domain/
-├── application/
-├── infrastructure/
-├── api/
-│ ├── call.js
-│ └── tick.js
-├── public/
-│ └── index.html
-└── src/
-├── index.js
-├── App.js
-└── components/
-└── ElevatorSimulation.js
-
 ### Visión inicial de la arquitectura:
 - domain/: Núcleo puro del negocio (entidades, objetos de valor y servicios de dominio).
 - application/: Casos de uso que orquestan la lógica del dominio (puertos e interactores).
