@@ -55,27 +55,21 @@ Representación gráfica y lógica del sistema en tiempo real, que permite visua
 ## Diagrama de Bounded Contexts
 
 ```mermaid
-graph LR
-   UI[Interfaz de Usuario]  
-   API[Serverless API - Vercel]  
-   Control[Control de Ascensores]  
-   Sim[Infraestructura de Simulación]
-   
-   UI -->|1. Llamadas a endpoints| API
-   API -->|2. Encolado de solicitudes externas| Control
-   Control -->|3. Estados y eventos de movimiento| API
-   API -->|4. Actualización gráfica| UI
-   Control -->|5. Invocación de tick de simulación| Sim
-   Sim -->|6. Evento de temporización| Control
-   
-   subgraph "Bounded Contexts"
-       UI
-       API
-       Control
-       Sim
-   end
+graph TD
+    UI[Interfaz de Usuario]  
+    API[Serverless API - Vercel]  
+    Control[Control de Ascensores]  
+    Sim[Infraestructura de Simulación]
+    
+    UI --> API
+    API --> Control
+    Control --> Sim
+    Sim --> Control
+    Control --> API
+    API --> UI
 
 
-# Esqueleto del proyecto en el repositorio
 
-# README 
+<img width="406" height="760" alt="image" src="https://github.com/user-attachments/assets/5e6fc48e-8a63-4689-9c6f-f3cf9e48879c" />
+
+
